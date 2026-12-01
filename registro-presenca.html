@@ -708,329 +708,6 @@ main{
   grid-template-columns:
     2fr 1fr 1fr;
 
-  gap:12px;
-}
-
-.form-avulso-acoes{
-
-  display:flex;
-
-  justify-content:flex-end;
-
-  gap:8px;
-
-  margin-top:14px;
-}
-
-
-/* =========================
-   MENSAGENS
-========================= */
-
-.mensagem{
-
-  display:none;
-
-  padding:12px 15px;
-
-  border-radius:9px;
-
-  font-size:12px;
-
-  font-weight:700;
-
-  margin-bottom:15px;
-}
-
-.mensagem.visivel{
-  display:block;
-}
-
-.mensagem.sucesso{
-
-  color:#087443;
-
-  background:#e8f7ef;
-
-  border:1px solid #b9e4ca;
-}
-
-.mensagem.erro{
-
-  color:#a51b26;
-
-  background:#fff0f0;
-
-  border:1px solid #f0c4c7;
-}
-
-.mensagem.aviso{
-
-  color:#856404;
-
-  background:#fff8dc;
-
-  border:1px solid #ead37b;
-}
-
-
-/* =========================
-   CARREGAMENTO
-========================= */
-
-.carregando{
-
-  display:none;
-
-  text-align:center;
-
-  padding:30px 15px;
-
-  color:#667085;
-
-  font-size:13px;
-}
-
-.carregando.visivel{
-  display:block;
-}
-
-.spinner{
-
-  width:28px;
-  height:28px;
-
-  border:3px solid #e5e7eb;
-  border-top-color:var(--blue);
-
-  border-radius:50%;
-
-  animation:girar .8s linear infinite;
-
-  margin:0 auto 12px;
-}
-
-@keyframes girar{
-
-  to{
-    transform:rotate(360deg);
-  }
-}
-
-
-/* =========================
-   MODAL
-========================= */
-
-.modal{
-
-  display:none;
-
-  position:fixed;
-
-  inset:0;
-
-  z-index:9999;
-
-  background:rgba(0,0,0,.55);
-
-  align-items:center;
-
-  justify-content:center;
-
-  padding:20px;
-}
-
-.modal.aberto{
-  display:flex;
-}
-
-.modal-conteudo{
-
-  width:100%;
-  max-width:450px;
-
-  background:#fff;
-
-  border-radius:15px;
-
-  padding:22px;
-
-  box-shadow:0 10px 35px rgba(0,0,0,.2);
-}
-
-.modal-conteudo h3{
-
-  color:var(--navy);
-
-  font-size:18px;
-
-  margin-bottom:12px;
-}
-
-.modal-conteudo p{
-
-  color:#667085;
-
-  font-size:12px;
-
-  line-height:1.5;
-
-  margin-bottom:14px;
-}
-
-.modal-acoes{
-
-  display:flex;
-
-  justify-content:flex-end;
-
-  gap:8px;
-
-  margin-top:18px;
-}
-
-
-/* =========================
-   RODAPÉ
-========================= */
-
-footer{
-
-  text-align:center;
-
-  color:#8a94a3;
-
-  font-size:10px;
-
-  padding:25px 15px;
-}
-
-
-/* =========================
-   RESPONSIVIDADE
-========================= */
-
-@media(max-width:900px){
-
-  .config-grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .resumo{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .filtros{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .filtros input{
-    grid-column:1/-1;
-  }
-
-}
-
-@media(max-width:600px){
-
-  header{
-    padding:15px;
-  }
-
-  .cabecalho{
-    gap:10px;
-  }
-
-  .titulo h1{
-    font-size:19px;
-  }
-
-  .titulo p{
-    font-size:11px;
-  }
-
-  .logo{
-    width:48px;
-    height:48px;
-  }
-
-  .btn-voltar{
-    display:none;
-  }
-
-  main{
-    padding:0 10px;
-    margin:15px auto;
-  }
-
-  .configuracao,
-  .painel-lista{
-    padding:15px;
-  }
-
-  .config-grid{
-    grid-template-columns:1fr;
-  }
-
-  .resumo{
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-
-  .resumo-card{
-    padding:13px;
-  }
-
-  .resumo-numero{
-    font-size:24px;
-  }
-
-  .filtros{
-
-    grid-template-columns:1fr;
-  }
-
-  .filtros input{
-    grid-column:auto;
-  }
-
-  .participante{
-
-    flex-direction:column;
-
-    align-items:stretch;
-  }
-
-  .acoes{
-
-    width:100%;
-  }
-
-  .acoes .btn{
-
-    flex:1;
-  }
-
-  .registrado{
-    align-items:flex-start;
-  }
-
-  .form-avulso-grid{
-
-    grid-template-columns:1fr;
-  }
-
-}
-    display:block;
-}
-
-.form-avulso-grid{
-
-  display:grid;
-
-  grid-template-columns:
-    2fr 1fr 1fr;
-
   gap:10px;
 }
 
@@ -1567,7 +1244,7 @@ footer{
 .relatorio-conteudo.aberto{
   display:block;
 }
-
+  
 
 
 /* =========================
@@ -1720,7 +1397,8 @@ footer{
         <label for="reuniao">
           Reunião / Evento
         </label>
-                <input
+
+        <input
           type="text"
           id="reuniao"
           placeholder="Ex.: Reunião de Obreiros"
@@ -2163,7 +1841,7 @@ footer{
 if(sessionStorage.getItem("acessoSecretaria") !== "autorizado"){
   window.location.href = "area-restrita.html";
 }
-
+  
 const API_URL =
   "https://script.google.com/macros/s/AKfycbxAx9Hu8eTMGGGSIZqNLXfmSVopSYz8Gd5hWENdq8jM3WBBkITLh-yxANER0awn4UOD/exec";
 
@@ -2420,7 +2098,7 @@ function carregarObreiros(){
 
 
 /*******************************************************
-   * MONTAR FILTROS
+ * MONTAR FILTROS
  *******************************************************/
 
 function montarFiltros(){
@@ -2655,6 +2333,7 @@ function criarParticipante(pessoa){
         <div class="registrado">
           <span class="badge ${classe}">${icone} ${escapeHTML(registro.situacao)}</span>
           <span class="registrado-por">Registrado por: ${escapeHTML(registro.operador || "-")}</span>
+          <span class="registrado-por">Origem: ${registro.linhaPlanilha ? "linha " + escapeHTML(registro.linhaPlanilha) : "linha não informada"} · ID ${escapeHTML(registro.idOriginal || registro.idPessoa || "-")}</span>
         </div>
       </div>
     `;
@@ -2885,10 +2564,34 @@ function registrar(id, situacao, justificativa = ""){
     if(!resultado || !resultado.sucesso){
       if(resultado && resultado.duplicado){
         const existente = resultado.registro || {};
+
+        /* A resposta de duplicidade veio da própria planilha. Associa esse
+           registro ao cadastro e atualiza a ficha imediatamente, sem depender
+           de uma nova consulta que poderia aguardar outra gravação simultânea. */
+        if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
+          const associados = associarRegistrosAoCadastro([existente]);
+          const confirmado = associados.find(function(item){
+            return String(item.idPessoa || "") === String(pessoa.id) &&
+              String(item.data || "") === operacao.contexto.data &&
+              String(item.reuniao || "").trim() === operacao.contexto.reuniao;
+          });
+
+          if(confirmado){
+            registros = registros.filter(function(item){
+              return String(item.idPessoa || "") !== String(pessoa.id);
+            });
+            registros.push(confirmado);
+            renderizar();
+            atualizarResumo();
+          }
+        }
+
         alert(
           "⚠️ Este participante já possui registro nesta reunião." +
           (existente.situacao ? "\nSituação: " + existente.situacao : "") +
-          (existente.operador ? "\nOperador: " + existente.operador : "")
+          (existente.operador ? "\nOperador: " + existente.operador : "") +
+          (existente.idPessoa ? "\nID gravado: " + existente.idPessoa : "") +
+          (existente.linhaPlanilha ? "\nLinha na planilha: " + existente.linhaPlanilha : "")
         );
       }else{
         alert(
@@ -3001,10 +2704,6 @@ function executarConsultaRegistros(){
   const contexto = obterContextoRegistros();
   if(!contexto.data || !contexto.reuniao) return;
 
-  /* Aguarda a gravação ativa terminar; a resposta da gravação chamará
-     atualizarRegistros novamente para buscar a confirmação. */
-  if(existeOperacaoPendenteNoContexto(contexto)) return;
-
   consultaRegistrosPendente = false;
   consultaRegistrosEmAndamento = true;
   const versaoDaConsulta = versaoContextoRegistros;
@@ -3024,17 +2723,24 @@ function executarConsultaRegistros(){
     const deveDescartarResposta =
       !aindaEhMesmoContexto ||
       consultaRegistrosPendente ||
-      justificativaAberta ||
-      existeOperacaoPendenteNoContexto(contexto);
+      justificativaAberta;
 
     if(!deveDescartarResposta && resultado && resultado.sucesso){
-     const registrosDoContexto = (resultado.registros || []).filter(function(item){
-  return String(item.data || "") === contexto.data &&
-    String(item.reuniao || "").trim() === contexto.reuniao &&
-    ["PRESENTE","JUSTIFICADO"].includes(String(item.situacao || "").trim().toUpperCase());
-});
+      const registrosDoContexto = (resultado.registros || []).filter(function(item){
+        return String(item.data || "") === contexto.data &&
+          String(item.reuniao || "").trim() === contexto.reuniao &&
+          ["PRESENTE","JUSTIFICADO"].includes(String(item.situacao || "").trim().toUpperCase());
+      });
 
-registros = associarRegistrosAoCadastro(registrosDoContexto);
+      /*
+       * Converte registros antigos, cujo CAD-xxx dependia da linha do cadastro,
+       * para o ID atual da pessoa usando nome + congregação + cargo.
+       * O ID antigo NÃO é usado para identificar alguém quando os dados
+       * pessoais do registro estão disponíveis, pois a ordem das linhas mudou.
+       * Registros repetidos da mesma pessoa são consolidados em uma única
+       * presença no site, escolhendo o lançamento mais recente.
+       */
+      registros = associarRegistrosAoCadastro(registrosDoContexto);
 
       renderizar();
       atualizarResumo();
@@ -3068,8 +2774,7 @@ registros = associarRegistrosAoCadastro(registrosDoContexto);
       consultaRegistrosPendente = true;
     }
 
-    if(consultaRegistrosPendente && !justificativaAberta &&
-       !existeOperacaoPendenteNoContexto(obterContextoRegistros())){
+    if(consultaRegistrosPendente && !justificativaAberta){
       setTimeout(executarConsultaRegistros, 0);
     }
   });
@@ -3078,9 +2783,23 @@ registros = associarRegistrosAoCadastro(registrosDoContexto);
 function associarRegistrosAoCadastro(listaRegistros){
   const porPessoa = new Map();
 
-  function horaDoRegistro(registro){
-    const valor = registro && registro.dataHora ? Date.parse(registro.dataHora) : 0;
-    return Number.isFinite(valor) ? valor : 0;
+  function registroEhMaisRecente(candidato, anterior){
+    const dataCandidato = candidato && candidato.dataHora ? Date.parse(candidato.dataHora) : 0;
+    const dataAnterior = anterior && anterior.dataHora ? Date.parse(anterior.dataHora) : 0;
+
+    if(Number.isFinite(dataCandidato) && Number.isFinite(dataAnterior) && dataCandidato && dataAnterior && dataCandidato !== dataAnterior){
+      return dataCandidato > dataAnterior;
+    }
+
+    /* Nas linhas antigas, o carimbo de data/hora pode estar vazio.
+       Como a planilha é append-only, a linha física maior é a mais recente. */
+    const linhaCandidata = Number(candidato && candidato.linhaPlanilha || 0);
+    const linhaAnterior = Number(anterior && anterior.linhaPlanilha || 0);
+    if(linhaCandidata || linhaAnterior){
+      return linhaCandidata >= linhaAnterior;
+    }
+
+    return dataCandidato >= dataAnterior;
   }
 
   (listaRegistros || []).forEach(function(registro){
@@ -3090,6 +2809,8 @@ function associarRegistrosAoCadastro(listaRegistros){
 
     if(!nomeRegistro) return;
 
+    /* Primeiro tenta a identidade completa; este é o vínculo confiável
+       para registros antigos que guardaram um CAD de outra posição da linha. */
     let candidatos = obreiros.filter(function(pessoa){
       return normalizar(pessoa.nome) === nomeRegistro &&
         normalizar(pessoa.congregacao) === congregacaoRegistro &&
@@ -3098,32 +2819,34 @@ function associarRegistrosAoCadastro(listaRegistros){
 
     let pessoaAtual = candidatos.length === 1 ? candidatos[0] : null;
 
+    /* Se congregação/cargo foram atualizados depois da chamada, aceita o nome
+       apenas quando ele identifica exatamente uma pessoa no cadastro atual. */
     if(!pessoaAtual && candidatos.length === 0){
       const porNome = obreiros.filter(function(pessoa){
         return normalizar(pessoa.nome) === nomeRegistro;
       });
-
       if(porNome.length === 1) pessoaAtual = porNome[0];
     }
 
+    /* Se o cadastro contém homônimos ou linhas duplicadas sem distinção
+       suficiente, não associa o lançamento para não marcar a pessoa errada. */
     if(!pessoaAtual) return;
 
     const idAtual = String(pessoaAtual.id);
-
     const registroAtualizado = Object.assign({}, registro, {
-      idPessoa: idAtual
+      idPessoa: idAtual,
+      idOriginal: String(registro.idPessoa || "")
     });
-
     const anterior = porPessoa.get(idAtual);
 
-    if(!anterior || horaDoRegistro(registroAtualizado) >= horaDoRegistro(anterior)){
+    if(!anterior || registroEhMaisRecente(registroAtualizado, anterior)){
       porPessoa.set(idAtual, registroAtualizado);
     }
   });
 
   return Array.from(porPessoa.values());
 }
-  
+
 function encontrarRegistro(id){
   const contexto = obterContextoRegistros();
   return registros.find(function(registro){
@@ -3171,7 +2894,7 @@ function atualizarResumo(){
       }
 
     }
-      );
+  );
 
 
   const pendentes =
@@ -3206,7 +2929,7 @@ function atualizarResumo(){
     pendentes;
 
   atualizarRelatorios();
-
+  
 }
 
 
@@ -3454,6 +3177,8 @@ function normalizar(texto){
       /[\u0300-\u036f]/g,
       ""
     )
+
+    .replace(/\s+/g, " ")
 
     .toUpperCase()
 
@@ -3826,7 +3551,7 @@ function alternarRelatorio(tipo, cabecalho){
     aberto
   );
 }
-
+  
 
 /* =========================
    IMPRESSÃO DO RELATÓRIO
@@ -3870,7 +3595,8 @@ document
 
     const pendentes =
       document.getElementById("pendentes")?.textContent || "0";
-        const tabelaCargo =
+
+    const tabelaCargo =
       document.querySelector("#relatorioCargo")?.parentElement;
 
     const tabelaCongregacao =
@@ -4570,7 +4296,8 @@ document
 
             pdf.setFontSize(14);
             pdf.setTextColor(...item[2]);
-                        pdf.text(
+
+            pdf.text(
               item[1],
               x + larguraBox / 2,
               resumoY + 14,
