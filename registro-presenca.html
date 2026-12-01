@@ -3028,11 +3028,13 @@ function executarConsultaRegistros(){
       existeOperacaoPendenteNoContexto(contexto);
 
     if(!deveDescartarResposta && resultado && resultado.sucesso){
-      registros = (resultado.registros || []).filter(function(item){
-        return String(item.data || "") === contexto.data &&
-          String(item.reuniao || "").trim() === contexto.reuniao &&
-          ["PRESENTE","JUSTIFICADO"].includes(String(item.situacao || "").trim().toUpperCase());
-      });
+     const registrosDoContexto = (resultado.registros || []).filter(function(item){
+  return String(item.data || "") === contexto.data &&
+    String(item.reuniao || "").trim() === contexto.reuniao &&
+    ["PRESENTE","JUSTIFICADO"].includes(String(item.situacao || "").trim().toUpperCase());
+});
+
+registros = associarRegistrosAoCadastro(registrosDoContexto);
 
       renderizar();
       atualizarResumo();
@@ -3073,6 +3075,55 @@ function executarConsultaRegistros(){
   });
 }
 
+function associarRegistrosAoCadastro(listaRegistros){
+  const porPessoa = new Map();
+
+  function horaDoRegistro(registro){
+    const valor = registro && registro.dataHora ? Date.parse(registro.dataHora) : 0;
+    return Number.isFinite(valor) ? valor : 0;
+  }
+
+  (listaRegistros || []).forEach(function(registro){
+    const nomeRegistro = normalizar(registro.nome);
+    const congregacaoRegistro = normalizar(registro.congregacao);
+    const cargoRegistro = normalizar(registro.cargo);
+
+    if(!nomeRegistro) return;
+
+    let candidatos = obreiros.filter(function(pessoa){
+      return normalizar(pessoa.nome) === nomeRegistro &&
+        normalizar(pessoa.congregacao) === congregacaoRegistro &&
+        normalizar(pessoa.cargo) === cargoRegistro;
+    });
+
+    let pessoaAtual = candidatos.length === 1 ? candidatos[0] : null;
+
+    if(!pessoaAtual && candidatos.length === 0){
+      const porNome = obreiros.filter(function(pessoa){
+        return normalizar(pessoa.nome) === nomeRegistro;
+      });
+
+      if(porNome.length === 1) pessoaAtual = porNome[0];
+    }
+
+    if(!pessoaAtual) return;
+
+    const idAtual = String(pessoaAtual.id);
+
+    const registroAtualizado = Object.assign({}, registro, {
+      idPessoa: idAtual
+    });
+
+    const anterior = porPessoa.get(idAtual);
+
+    if(!anterior || horaDoRegistro(registroAtualizado) >= horaDoRegistro(anterior)){
+      porPessoa.set(idAtual, registroAtualizado);
+    }
+  });
+
+  return Array.from(porPessoa.values());
+}
+  
 function encontrarRegistro(id){
   const contexto = obterContextoRegistros();
   return registros.find(function(registro){
