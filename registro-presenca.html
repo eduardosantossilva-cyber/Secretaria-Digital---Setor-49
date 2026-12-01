@@ -1333,6 +1333,57 @@ footer{
   }
 }
 
+
+
+/* =========================
+   FEEDBACK RÁPIDO DA CHAMADA
+   Confirma sem bloquear o operador com alert()
+========================= */
+.feedback-chamada{
+  position:fixed;
+  z-index:10050;
+  top:18px;
+  right:18px;
+  width:min(440px, calc(100vw - 36px));
+  padding:14px 17px;
+  border-radius:12px;
+  background:#fff;
+  color:#344054;
+  border:1px solid #d8e1e8;
+  box-shadow:0 10px 32px rgba(0,0,0,.18);
+  opacity:0;
+  transform:translateY(-12px);
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+  font-size:13px;
+  line-height:1.45;
+}
+.feedback-chamada.visivel{
+  opacity:1;
+  transform:translateY(0);
+}
+.feedback-chamada strong{
+  display:block;
+  margin-bottom:3px;
+  font-size:14px;
+}
+.feedback-chamada.sucesso{
+  border-left:5px solid #079447;
+}
+.feedback-chamada.aviso{
+  border-left:5px solid #d6a100;
+}
+.feedback-chamada.erro{
+  border-left:5px solid #b51e2a;
+}
+@media(max-width:600px){
+  .feedback-chamada{
+    top:10px;
+    right:10px;
+    width:calc(100vw - 20px);
+  }
+}
+
 </style>
 
 </head>
@@ -1863,6 +1914,33 @@ let consultaRegistrosPendente = false;
 let versaoContextoRegistros = 0;
 let callbacksAposConsulta = [];
 const operacoesPendentes = new Map();
+let timerFeedbackChamada = null;
+
+function mostrarFeedbackChamada(tipo, titulo, detalhe, duracao){
+  let caixa = document.getElementById("feedbackChamada");
+  if(!caixa){
+    caixa = document.createElement("div");
+    caixa.id = "feedbackChamada";
+    caixa.className = "feedback-chamada";
+    caixa.setAttribute("role", "status");
+    caixa.setAttribute("aria-live", "polite");
+    document.body.appendChild(caixa);
+  }
+
+  caixa.className = "feedback-chamada " + (tipo || "aviso");
+  caixa.innerHTML = "<strong>" + escapeHTML(titulo || "") + "</strong>" +
+    (detalhe ? "<span>" + escapeHTML(detalhe) + "</span>" : "");
+
+  requestAnimationFrame(function(){
+    caixa.classList.add("visivel");
+  });
+
+  if(timerFeedbackChamada) clearTimeout(timerFeedbackChamada);
+  timerFeedbackChamada = setTimeout(function(){
+    caixa.classList.remove("visivel");
+  }, Number(duracao) > 0 ? Number(duracao) : 2600);
+}
+
 
 
 /*******************************************************
@@ -2542,7 +2620,7 @@ function registrar(id, situacao, justificativa = ""){
 
   const chave = chaveOperacaoRegistro(pessoa.id, contexto);
   if(operacoesPendentes.has(chave)){
-    alert("Este lançamento já está sendo enviado por este computador. Aguarde a confirmação.");
+    mostrarFeedbackChamada("aviso", "Lançamento em andamento", "Aguarde a confirmação desta pessoa.", 2500);
     return;
   }
 
@@ -2609,19 +2687,23 @@ function registrar(id, situacao, justificativa = ""){
           atualizarCartaoPessoa(pessoa.id);
         }
 
-        alert(
-          "⚠️ Este participante já possui registro nesta reunião." +
-          (existente.situacao ? "\nSituação: " + existente.situacao : "") +
-          (existente.operador ? "\nOperador: " + existente.operador : "") +
-          (existente.idPessoa ? "\nID gravado: " + existente.idPessoa : "") +
-          (existente.linhaPlanilha ? "\nLinha na planilha: " + existente.linhaPlanilha : "")
+        mostrarFeedbackChamada(
+          "aviso",
+          "Participante já registrado",
+          (existente.situacao ? "Situação: " + existente.situacao + " · " : "") +
+          (existente.operador ? "Operador: " + existente.operador + " · " : "") +
+          (existente.linhaPlanilha ? "Linha " + existente.linhaPlanilha + " · " : "") +
+          (existente.idPessoa ? "ID " + existente.idPessoa : "Confira a lista atualizada."),
+          4500
         );
       }else{
         atualizarCartaoPessoa(pessoa.id);
-        alert(
-          "Não foi possível confirmar o lançamento.\n\n" +
+        mostrarFeedbackChamada(
+          "erro",
+          "Não foi possível confirmar o lançamento",
           (resultado?.erro || resultado?.mensagem || "Erro desconhecido.") +
-          "\n\nA tela não marcará o participante como registrado. Atualize a lista e confira a planilha antes de tentar novamente."
+          " Confira a planilha antes de tentar novamente.",
+          6500
         );
         if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
           atualizarRegistros();
@@ -2650,7 +2732,7 @@ function registrar(id, situacao, justificativa = ""){
 
     if(!retornoCorresponde){
       atualizarCartaoPessoa(pessoa.id);
-      alert("A API não devolveu todos os dados iguais ao lançamento solicitado. O sistema não confirmou a ficha. Confira a planilha antes de tentar novamente.");
+      mostrarFeedbackChamada("erro", "Resposta diferente do lançamento", "A ficha não foi confirmada na tela. Confira a planilha antes de repetir.", 6000);
       if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)) atualizarRegistros();
       return;
     }
@@ -2659,10 +2741,11 @@ function registrar(id, situacao, justificativa = ""){
        o registro confirmado na chamada que agora está aberta na tela. */
     if(!mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
       atualizarCartaoPessoa(pessoa.id);
-      alert(
-        "O lançamento foi gravado e conferido na planilha para a data " + operacao.contexto.data +
-        " e reunião \"" + operacao.contexto.reuniao +
-        "\". A tela está em outro contexto; selecione a data e reunião originais para visualizar o registro."
+      mostrarFeedbackChamada(
+        "aviso",
+        "Lançamento confirmado",
+        "Gravado para " + operacao.contexto.data + " · " + operacao.contexto.reuniao + ". A tela está em outro contexto.",
+        5000
       );
       atualizarRegistros();
       return;
@@ -2688,10 +2771,11 @@ function registrar(id, situacao, justificativa = ""){
         new Date().toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"});
     }
 
-    alert(
-      operacao.situacao === "PRESENTE"
-        ? "🟢 Presença gravada e conferida na planilha!"
-        : "🟡 Justificativa gravada e conferida na planilha!"
+    mostrarFeedbackChamada(
+      "sucesso",
+      operacao.situacao === "PRESENTE" ? "✓ Presença confirmada" : "✓ Justificativa confirmada",
+      operacao.nome + " · " + (confirmadoApi.horario || "") + " · linha " + (confirmadoApi.linhaPlanilha || "conferida na planilha"),
+      2100
     );
   });
 }
