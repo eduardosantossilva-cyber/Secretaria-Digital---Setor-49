@@ -2369,6 +2369,26 @@ function criarParticipante(pessoa){
 
 
 /*******************************************************
+ * ATUALIZAR SOMENTE O CARTÃO ALTERADO
+ * Evita reconstruir centenas de participantes a cada clique.
+ *******************************************************/
+function atualizarCartaoPessoa(id){
+  const pessoa = obreiros.find(function(item){
+    return String(item.id) === String(id);
+  });
+  if(!pessoa) return;
+
+  const cartaoAtual = document.getElementById("participante-" + id);
+  if(!cartaoAtual) return; // A pessoa pode estar fora do filtro atual.
+
+  const temporario = document.createElement("div");
+  temporario.innerHTML = criarParticipante(pessoa).trim();
+  const novoCartao = temporario.firstElementChild;
+  if(novoCartao) cartaoAtual.replaceWith(novoCartao);
+}
+
+
+/*******************************************************
  * ABRIR JUSTIFICATIVA
  *******************************************************/
 
@@ -2541,7 +2561,7 @@ function registrar(id, situacao, justificativa = ""){
   };
 
   operacoesPendentes.set(chave, operacao);
-  renderizar();
+  atualizarCartaoPessoa(pessoa.id);
 
   const parametros = {
     acao:"registrar",
@@ -2559,15 +2579,13 @@ function registrar(id, situacao, justificativa = ""){
 
   chamarAPI(parametros, function(resultado){
     operacoesPendentes.delete(chave);
-    renderizar();
 
     if(!resultado || !resultado.sucesso){
       if(resultado && resultado.duplicado){
         const existente = resultado.registro || {};
 
-        /* A resposta de duplicidade veio da própria planilha. Associa esse
-           registro ao cadastro e atualiza a ficha imediatamente, sem depender
-           de uma nova consulta que poderia aguardar outra gravação simultânea. */
+        /* A própria API já consultou a planilha e encontrou o lançamento.
+           Atualiza somente esta ficha, sem uma segunda chamada de rede. */
         if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
           const associados = associarRegistrosAoCadastro([existente]);
           const confirmado = associados.find(function(item){
@@ -2581,9 +2599,14 @@ function registrar(id, situacao, justificativa = ""){
               return String(item.idPessoa || "") !== String(pessoa.id);
             });
             registros.push(confirmado);
-            renderizar();
+            atualizarCartaoPessoa(pessoa.id);
             atualizarResumo();
+          }else{
+            atualizarCartaoPessoa(pessoa.id);
+            atualizarRegistros();
           }
+        }else{
+          atualizarCartaoPessoa(pessoa.id);
         }
 
         alert(
@@ -2594,83 +2617,82 @@ function registrar(id, situacao, justificativa = ""){
           (existente.linhaPlanilha ? "\nLinha na planilha: " + existente.linhaPlanilha : "")
         );
       }else{
+        atualizarCartaoPessoa(pessoa.id);
         alert(
           "Não foi possível confirmar o lançamento.\n\n" +
           (resultado?.erro || resultado?.mensagem || "Erro desconhecido.") +
           "\n\nA tela não marcará o participante como registrado. Atualize a lista e confira a planilha antes de tentar novamente."
         );
-      }
-
-      if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
-        atualizarRegistros();
+        if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
+          atualizarRegistros();
+        }
       }
       return;
     }
 
-    /* Confere se a própria API devolveu a mesma operação solicitada. */
+    /*
+     * A API já executou setValues + flush + leitura de conferência.
+     * Não fazemos outra chamada listarRegistros() antes do alerta: essa segunda
+     * viagem de rede era a principal espera adicional após cada presença.
+     */
     const confirmadoApi = resultado.registro || {};
     const retornoCorresponde =
       String(confirmadoApi.idPessoa || "") === operacao.idPessoa &&
       String(confirmadoApi.data || "") === operacao.contexto.data &&
       String(confirmadoApi.reuniao || "").trim() === operacao.contexto.reuniao &&
+      String(confirmadoApi.horario || "").trim() === operacao.horario &&
+      normalizar(confirmadoApi.nome) === normalizar(operacao.nome) &&
+      normalizar(confirmadoApi.congregacao) === normalizar(operacao.congregacao) &&
+      normalizar(confirmadoApi.cargo) === normalizar(operacao.cargo) &&
       String(confirmadoApi.situacao || "").trim().toUpperCase() === operacao.situacao &&
+      String(confirmadoApi.justificativa || "").trim() === operacao.justificativa &&
       String(confirmadoApi.operador || "").trim() === operacao.operador;
 
     if(!retornoCorresponde){
-      alert("A API retornou dados diferentes do lançamento solicitado. O sistema não marcou a pessoa como registrada. Confira a planilha e atualize a lista.");
+      atualizarCartaoPessoa(pessoa.id);
+      alert("A API não devolveu todos os dados iguais ao lançamento solicitado. O sistema não confirmou a ficha. Confira a planilha antes de tentar novamente.");
       if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)) atualizarRegistros();
       return;
     }
 
-    /* Se os campos foram alterados durante a gravação, não mistura o registro
-       antigo na tela que agora exibe outra data ou reunião. */
+    /* Se a data/reunião foi alterada enquanto o servidor gravava, não mistura
+       o registro confirmado na chamada que agora está aberta na tela. */
     if(!mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
+      atualizarCartaoPessoa(pessoa.id);
       alert(
-        "O lançamento foi gravado e confirmado para a data " + operacao.contexto.data +
+        "O lançamento foi gravado e conferido na planilha para a data " + operacao.contexto.data +
         " e reunião \"" + operacao.contexto.reuniao +
-        "\". A tela agora está em outro contexto; selecione novamente a data e reunião originais para visualizar o registro."
+        "\". A tela está em outro contexto; selecione a data e reunião originais para visualizar o registro."
       );
       atualizarRegistros();
       return;
     }
 
-    /* Não há atualização otimista: a confirmação visual só ocorre após uma
-       nova leitura da lista retornada pela planilha. */
-    atualizarRegistros(function(leitura){
-      if(leitura && leitura.contextoAlterado){
-        alert("A API confirmou a gravação para a data " + operacao.contexto.data +
-          " e reunião \"" + operacao.contexto.reuniao +
-          "\". Como a tela foi alterada antes da conferência final, selecione novamente a data e reunião originais para visualizar o registro.");
-        return;
-      }
-
-      if(!leitura || !leitura.sucesso){
-        alert("A gravação foi aceita, mas não foi possível confirmar a leitura atualizada da planilha. O participante não será marcado na tela. Atualize a lista e confira a planilha.");
-        return;
-      }
-
-      const registroSalvo = (leitura.registros || []).find(function(item){
-        return String(item.idPessoa || "") === operacao.idPessoa &&
-          String(item.data || "") === operacao.contexto.data &&
-          String(item.reuniao || "").trim() === operacao.contexto.reuniao;
-      });
-
-      const leituraConfirma = registroSalvo &&
-        String(registroSalvo.situacao || "").toUpperCase() === operacao.situacao &&
-        String(registroSalvo.operador || "").trim() === operacao.operador &&
-        String(registroSalvo.justificativa || "").trim() === operacao.justificativa;
-
-      if(leituraConfirma){
-        alert(
-          operacao.situacao === "PRESENTE"
-            ? "🟢 Presença gravada e conferida na planilha!"
-            : "🟡 Justificativa gravada e conferida na planilha!"
-        );
-      }else{
-        alert("A API respondeu, mas a nova leitura da planilha não encontrou exatamente o lançamento solicitado. O sistema não confirmou o registro na tela. Confira a planilha antes de repetir a operação.");
-        atualizarRegistros();
-      }
+    /* A confirmação da API já é a leitura de volta da linha gravada. */
+    const registroLocal = Object.assign({}, confirmadoApi, {
+      idPessoa: operacao.idPessoa,
+      idOriginal: confirmadoApi.idPessoa
     });
+
+    registros = registros.filter(function(item){
+      return String(item.idPessoa || "") !== operacao.idPessoa;
+    });
+    registros.push(registroLocal);
+
+    atualizarCartaoPessoa(pessoa.id);
+    atualizarResumo();
+
+    const atualizacao = document.getElementById("ultimaAtualizacao");
+    if(atualizacao){
+      atualizacao.textContent = "Atualizado às " +
+        new Date().toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"});
+    }
+
+    alert(
+      operacao.situacao === "PRESENTE"
+        ? "🟢 Presença gravada e conferida na planilha!"
+        : "🟡 Justificativa gravada e conferida na planilha!"
+    );
   });
 }
 
