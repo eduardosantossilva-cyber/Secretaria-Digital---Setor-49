@@ -708,6 +708,329 @@ main{
   grid-template-columns:
     2fr 1fr 1fr;
 
+  gap:12px;
+}
+
+.form-avulso-acoes{
+
+  display:flex;
+
+  justify-content:flex-end;
+
+  gap:8px;
+
+  margin-top:14px;
+}
+
+
+/* =========================
+   MENSAGENS
+========================= */
+
+.mensagem{
+
+  display:none;
+
+  padding:12px 15px;
+
+  border-radius:9px;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  margin-bottom:15px;
+}
+
+.mensagem.visivel{
+  display:block;
+}
+
+.mensagem.sucesso{
+
+  color:#087443;
+
+  background:#e8f7ef;
+
+  border:1px solid #b9e4ca;
+}
+
+.mensagem.erro{
+
+  color:#a51b26;
+
+  background:#fff0f0;
+
+  border:1px solid #f0c4c7;
+}
+
+.mensagem.aviso{
+
+  color:#856404;
+
+  background:#fff8dc;
+
+  border:1px solid #ead37b;
+}
+
+
+/* =========================
+   CARREGAMENTO
+========================= */
+
+.carregando{
+
+  display:none;
+
+  text-align:center;
+
+  padding:30px 15px;
+
+  color:#667085;
+
+  font-size:13px;
+}
+
+.carregando.visivel{
+  display:block;
+}
+
+.spinner{
+
+  width:28px;
+  height:28px;
+
+  border:3px solid #e5e7eb;
+  border-top-color:var(--blue);
+
+  border-radius:50%;
+
+  animation:girar .8s linear infinite;
+
+  margin:0 auto 12px;
+}
+
+@keyframes girar{
+
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:9999;
+
+  background:rgba(0,0,0,.55);
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+}
+
+.modal.aberto{
+  display:flex;
+}
+
+.modal-conteudo{
+
+  width:100%;
+  max-width:450px;
+
+  background:#fff;
+
+  border-radius:15px;
+
+  padding:22px;
+
+  box-shadow:0 10px 35px rgba(0,0,0,.2);
+}
+
+.modal-conteudo h3{
+
+  color:var(--navy);
+
+  font-size:18px;
+
+  margin-bottom:12px;
+}
+
+.modal-conteudo p{
+
+  color:#667085;
+
+  font-size:12px;
+
+  line-height:1.5;
+
+  margin-bottom:14px;
+}
+
+.modal-acoes{
+
+  display:flex;
+
+  justify-content:flex-end;
+
+  gap:8px;
+
+  margin-top:18px;
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+footer{
+
+  text-align:center;
+
+  color:#8a94a3;
+
+  font-size:10px;
+
+  padding:25px 15px;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media(max-width:900px){
+
+  .config-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .resumo{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .filtros{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .filtros input{
+    grid-column:1/-1;
+  }
+
+}
+
+@media(max-width:600px){
+
+  header{
+    padding:15px;
+  }
+
+  .cabecalho{
+    gap:10px;
+  }
+
+  .titulo h1{
+    font-size:19px;
+  }
+
+  .titulo p{
+    font-size:11px;
+  }
+
+  .logo{
+    width:48px;
+    height:48px;
+  }
+
+  .btn-voltar{
+    display:none;
+  }
+
+  main{
+    padding:0 10px;
+    margin:15px auto;
+  }
+
+  .configuracao,
+  .painel-lista{
+    padding:15px;
+  }
+
+  .config-grid{
+    grid-template-columns:1fr;
+  }
+
+  .resumo{
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+
+  .resumo-card{
+    padding:13px;
+  }
+
+  .resumo-numero{
+    font-size:24px;
+  }
+
+  .filtros{
+
+    grid-template-columns:1fr;
+  }
+
+  .filtros input{
+    grid-column:auto;
+  }
+
+  .participante{
+
+    flex-direction:column;
+
+    align-items:stretch;
+  }
+
+  .acoes{
+
+    width:100%;
+  }
+
+  .acoes .btn{
+
+    flex:1;
+  }
+
+  .registrado{
+    align-items:flex-start;
+  }
+
+  .form-avulso-grid{
+
+    grid-template-columns:1fr;
+  }
+
+}
+    display:block;
+}
+
+.form-avulso-grid{
+
+  display:grid;
+
+  grid-template-columns:
+    2fr 1fr 1fr;
+
   gap:10px;
 }
 
@@ -1244,7 +1567,7 @@ footer{
 .relatorio-conteudo.aberto{
   display:block;
 }
-  
+
 
 
 /* =========================
@@ -1397,8 +1720,7 @@ footer{
         <label for="reuniao">
           Reunião / Evento
         </label>
-
-        <input
+                <input
           type="text"
           id="reuniao"
           placeholder="Ex.: Reunião de Obreiros"
@@ -1841,7 +2163,7 @@ footer{
 if(sessionStorage.getItem("acessoSecretaria") !== "autorizado"){
   window.location.href = "area-restrita.html";
 }
-  
+
 const API_URL =
   "https://script.google.com/macros/s/AKfycbxAx9Hu8eTMGGGSIZqNLXfmSVopSYz8Gd5hWENdq8jM3WBBkITLh-yxANER0awn4UOD/exec";
 
@@ -1855,8 +2177,14 @@ let obreiros = [];
 let registros = [];
 
 let callbackContador = 0;
-
 let justificativaAberta = false;
+
+/* Controle de concorrência e sincronização desta tela */
+let consultaRegistrosEmAndamento = false;
+let consultaRegistrosPendente = false;
+let versaoContextoRegistros = 0;
+let callbacksAposConsulta = [];
+const operacoesPendentes = new Map();
 
 
 /*******************************************************
@@ -1920,96 +2248,118 @@ function colocarDataAtual(){
  * JSONP
  *******************************************************/
 
-function chamarAPI(
-  parametros,
-  callback
-){
+function chamarAPI(parametros, callback, timeoutMs = 45000){
+  const nomeCallback = "callbackPresenca_" + Date.now() + "_" + callbackContador++;
+  const script = document.createElement("script");
+  let finalizado = false;
+  let timeoutId = null;
 
-  const nomeCallback =
-    "callbackPresenca_" +
-    Date.now() +
-    "_" +
-    callbackContador++;
+  function finalizar(dados){
+    if(finalizado) return;
+    finalizado = true;
+    if(timeoutId) clearTimeout(timeoutId);
+    delete window[nomeCallback];
+    script.onerror = null;
+    script.remove();
+    try{
+      callback(dados);
+    }catch(erro){
+      console.error("Erro ao processar retorno da API:", erro);
+    }
+  }
 
-  window[nomeCallback] =
-    function(dados){
+  window[nomeCallback] = function(dados){
+    finalizar(dados);
+  };
 
-      try{
+  const query = Object.keys(parametros)
+    .map(function(chave){
+      return encodeURIComponent(chave) + "=" +
+        encodeURIComponent(parametros[chave] == null ? "" : parametros[chave]);
+    })
+    .join("&");
 
-        callback(dados);
+  script.id = nomeCallback;
+  script.src = API_URL + "?" + query +
+    "&callback=" + encodeURIComponent(nomeCallback) +
+    "&_ts=" + Date.now();
 
-      }finally{
+  script.onerror = function(){
+    finalizar({
+      sucesso:false,
+      erro:"Não foi possível conectar com a API. Verifique a conexão e tente atualizar a lista."
+    });
+  };
 
-        delete window[nomeCallback];
-
-        const script =
-          document.getElementById(
-            nomeCallback
-          );
-
-        if(script){
-          script.remove();
-        }
-
-      }
-
-    };
-
-
-  const query =
-    Object.keys(parametros)
-
-      .map(
-        chave =>
-          encodeURIComponent(chave) +
-          "=" +
-          encodeURIComponent(
-            parametros[chave]
-          )
-      )
-
-      .join("&");
-
-
-  const script =
-    document.createElement("script");
-
-
-  script.id =
-    nomeCallback;
-
-
-  script.src =
-    API_URL +
-    "?" +
-    query +
-    "&callback=" +
-    encodeURIComponent(
-      nomeCallback
-    );
-
-
-  script.onerror =
-    function(){
-
-      delete window[nomeCallback];
-
-      script.remove();
-
-      callback({
-
-        sucesso:false,
-
-        erro:
-          "Não foi possível conectar com a API."
-
-      });
-
-    };
-
+  timeoutId = setTimeout(function(){
+    finalizar({
+      sucesso:false,
+      timeout:true,
+      erro:"A API demorou para responder. O registro não será exibido como confirmado até a planilha ser consultada novamente."
+    });
+  }, timeoutMs);
 
   document.body.appendChild(script);
+}
 
+function obterContextoRegistros(){
+  return {
+    data: String(data.value || "").trim(),
+    reuniao: String(reuniao.value || "").trim()
+  };
+}
+
+function chaveContextoRegistros(contexto){
+  return String(contexto.data || "") + "|" + String(contexto.reuniao || "");
+}
+
+function chaveOperacaoRegistro(idPessoa, contexto){
+  return String(idPessoa || "") + "|" + chaveContextoRegistros(contexto);
+}
+
+function mesmoContextoRegistros(a, b){
+  return Boolean(a && b) &&
+    String(a.data || "") === String(b.data || "") &&
+    String(a.reuniao || "").trim() === String(b.reuniao || "").trim();
+}
+
+function existeOperacaoPendenteNoContexto(contexto){
+  for(const operacao of operacoesPendentes.values()){
+    if(mesmoContextoRegistros(operacao.contexto, contexto)) return true;
+  }
+  return false;
+}
+
+function resolverCallbacksAposConsulta(contexto, resultado){
+  const chaveAtual = chaveContextoRegistros(contexto);
+  const restantes = [];
+
+  callbacksAposConsulta.forEach(function(item){
+    if(item.chave === chaveAtual){
+      try{ item.callback(resultado); }
+      catch(erro){ console.error("Erro em callback de confirmação:", erro); }
+    }else{
+      restantes.push(item);
+    }
+  });
+
+  callbacksAposConsulta = restantes;
+}
+
+function resolverCallbacksDeContextosAntigos(contextoAtual){
+  const chaveAtual = chaveContextoRegistros(contextoAtual);
+  const restantes = [];
+
+  callbacksAposConsulta.forEach(function(item){
+    if(item.chave !== chaveAtual){
+      try{ item.callback({sucesso:false, contextoAlterado:true, erro:"A data ou a reunião foi alterada antes da confirmação visual."}); }
+      catch(erro){ console.error("Erro ao encerrar confirmação de contexto antigo:", erro); }
+    }else{
+      restantes.push(item);
+    }
+  });
+
+  callbacksAposConsulta = restantes;
 }
 
 
@@ -2070,7 +2420,7 @@ function carregarObreiros(){
 
 
 /*******************************************************
- * MONTAR FILTROS
+   * MONTAR FILTROS
  *******************************************************/
 
 function montarFiltros(){
@@ -2280,179 +2630,62 @@ function renderizar(){
  *******************************************************/
 
 function criarParticipante(pessoa){
-
-  const registro =
-    encontrarRegistro(
-      pessoa.id
-    );
-
+  const contexto = obterContextoRegistros();
+  const registro = encontrarRegistro(pessoa.id);
+  const chavePendente = chaveOperacaoRegistro(pessoa.id, contexto);
+  const estaSalvando = operacoesPendentes.has(chavePendente);
 
   if(registro){
-
-    const classe =
-      registro.situacao ===
-      "PRESENTE"
-
-        ? "badge-presente"
-
-        : "badge-justificado";
-
-
-    const icone =
-      registro.situacao ===
-      "PRESENTE"
-
-        ? "🟢"
-
-        : "🟡";
-
+    const classe = registro.situacao === "PRESENTE"
+      ? "badge-presente"
+      : "badge-justificado";
+    const icone = registro.situacao === "PRESENTE" ? "🟢" : "🟡";
 
     return `
-
-      <div
-        class="participante"
-        id="participante-${escapeHTML(pessoa.id)}"
-      >
-
+      <div class="participante" id="participante-${escapeHTML(pessoa.id)}">
         <div class="participante-info">
-
-          <div class="participante-nome">
-            ${escapeHTML(pessoa.nome)}
-          </div>
-
+          <div class="participante-nome">${escapeHTML(pessoa.nome)}</div>
           <div class="participante-detalhes">
-            ⛪ ${escapeHTML(pessoa.congregacao || "-")}
-            ·
-            👔 ${escapeHTML(pessoa.cargo || "-")}
+            ⛪ ${escapeHTML(pessoa.congregacao || "-")} · 👔 ${escapeHTML(pessoa.cargo || "-")}
           </div>
-
-          ${
-            registro.situacao ===
-            "JUSTIFICADO"
-
-              ? `
-                <div class="participante-status">
-                  Motivo: ${escapeHTML(
-                    registro.justificativa || "-"
-                  )}
-                </div>
-              `
-
-              : ""
-          }
-
+          ${registro.situacao === "JUSTIFICADO" ? `
+            <div class="participante-status">Motivo: ${escapeHTML(registro.justificativa || "-")}</div>
+          ` : ""}
         </div>
-
-
         <div class="registrado">
-
-          <span
-            class="badge ${classe}"
-          >
-            ${icone}
-            ${escapeHTML(
-              registro.situacao
-            )}
-          </span>
-
-          <span class="registrado-por">
-            Registrado por:
-            ${escapeHTML(
-              registro.operador || "-"
-            )}
-          </span>
-
+          <span class="badge ${classe}">${icone} ${escapeHTML(registro.situacao)}</span>
+          <span class="registrado-por">Registrado por: ${escapeHTML(registro.operador || "-")}</span>
         </div>
-
       </div>
-
     `;
-
   }
 
-
   return `
-
-    <div
-      class="participante"
-      id="participante-${escapeHTML(pessoa.id)}"
-    >
-
+    <div class="participante" id="participante-${escapeHTML(pessoa.id)}">
       <div class="participante-info">
-
-        <div class="participante-nome">
-          ${escapeHTML(pessoa.nome)}
-        </div>
-
+        <div class="participante-nome">${escapeHTML(pessoa.nome)}</div>
         <div class="participante-detalhes">
-          ⛪ ${escapeHTML(pessoa.congregacao || "-")}
-          ·
-          👔 ${escapeHTML(pessoa.cargo || "-")}
+          ⛪ ${escapeHTML(pessoa.congregacao || "-")} · 👔 ${escapeHTML(pessoa.cargo || "-")}
         </div>
-
-        <div
-          class="justificativa-box"
-          id="justificativa-${escapeHTML(pessoa.id)}"
-        >
-
-          <label>
-            Motivo da justificativa
-          </label>
-
-          <textarea
-            id="motivo-${escapeHTML(pessoa.id)}"
-            placeholder="Informe o motivo da ausência..."
-          ></textarea>
-
+        <div class="justificativa-box" id="justificativa-${escapeHTML(pessoa.id)}">
+          <label>Motivo da justificativa</label>
+          <textarea id="motivo-${escapeHTML(pessoa.id)}" placeholder="Informe o motivo da ausência..." ${estaSalvando ? "disabled" : ""}></textarea>
           <div class="justificativa-acoes">
-
-            <button
-              type="button"
-              class="btn btn-cancelar"
-              onclick="fecharJustificativa('${escapeJS(pessoa.id)}')"
-            >
-              Cancelar
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-confirmar"
-              onclick="confirmarJustificativa('${escapeJS(pessoa.id)}')"
-            >
-              🟡 Confirmar
-            </button>
-
+            <button type="button" class="btn btn-cancelar" onclick="fecharJustificativa('${escapeJS(pessoa.id)}')" ${estaSalvando ? "disabled" : ""}>Cancelar</button>
+            <button type="button" class="btn btn-confirmar" onclick="confirmarJustificativa('${escapeJS(pessoa.id)}')" ${estaSalvando ? "disabled" : ""}>🟡 Confirmar</button>
           </div>
-
         </div>
-
       </div>
-
-
       <div class="acoes">
-
-        <button
-          type="button"
-          class="btn btn-presente"
-          onclick="registrar('${escapeJS(pessoa.id)}','PRESENTE')"
-        >
-          🟢 Presente
+        <button type="button" class="btn btn-presente" onclick="registrar('${escapeJS(pessoa.id)}','PRESENTE')" ${estaSalvando ? "disabled" : ""}>
+          ${estaSalvando ? "⏳ Salvando..." : "🟢 Presente"}
         </button>
-
-        <button
-          type="button"
-          class="btn btn-justificar"
-          onclick="abrirJustificativa('${escapeJS(pessoa.id)}')"
-        >
+        <button type="button" class="btn btn-justificar" onclick="abrirJustificativa('${escapeJS(pessoa.id)}')" ${estaSalvando ? "disabled" : ""}>
           🟡 Justificar
         </button>
-
       </div>
-
     </div>
-
   `;
-
 }
 
 
@@ -2566,333 +2799,287 @@ function confirmarJustificativa(id){
  * REGISTRAR
  *******************************************************/
 
-function registrar(
-  id,
-  situacao,
-  justificativa = ""
-){
+function registrar(id, situacao, justificativa = ""){
+  const contexto = obterContextoRegistros();
+  const horarioSelecionado = String(horario.value || "").trim();
+  const operadorSelecionado = String(operador.value || "").trim();
 
-  if(!reuniao.value.trim()){
-
-    alert(
-      "Informe o nome da reunião."
-    );
-
+  if(!contexto.reuniao){
+    alert("Informe o nome da reunião.");
     reuniao.focus();
-
     return;
-
   }
 
-
-  if(!data.value){
-
-    alert(
-      "Informe a data."
-    );
-
+  if(!contexto.data){
+    alert("Informe a data.");
     data.focus();
-
     return;
-
   }
 
-
-  if(!operador.value.trim()){
-
-    alert(
-      "Informe o nome do operador."
-    );
-
+  if(!operadorSelecionado){
+    alert("Informe o nome do operador.");
     operador.focus();
-
     return;
-
   }
 
-
-  const pessoa =
-    obreiros.find(
-      item =>
-        String(item.id) === String(id)
-    );
-
+  const pessoa = obreiros.find(function(item){
+    return String(item.id) === String(id);
+  });
 
   if(!pessoa){
-
-    alert(
-      "Participante não encontrado."
-    );
-
+    alert("Participante não encontrado. Atualize a lista e tente novamente.");
     return;
-
   }
 
+  if(situacao !== "PRESENTE" && situacao !== "JUSTIFICADO"){
+    alert("Situação de registro inválida.");
+    return;
+  }
 
-  chamarAPI(
-    {
+  if(situacao === "JUSTIFICADO" && !String(justificativa || "").trim()){
+    alert("Informe o motivo da justificativa.");
+    return;
+  }
 
-      acao:"registrar",
+  const chave = chaveOperacaoRegistro(pessoa.id, contexto);
+  if(operacoesPendentes.has(chave)){
+    alert("Este lançamento já está sendo enviado por este computador. Aguarde a confirmação.");
+    return;
+  }
 
-      idPessoa:pessoa.id,
+  /* Congela os dados do clique. Mudanças nos campos enquanto a API responde
+     não podem trocar a data, reunião ou operador deste lançamento. */
+  const operacao = {
+    contexto: {data:contexto.data, reuniao:contexto.reuniao},
+    idPessoa: String(pessoa.id),
+    nome: String(pessoa.nome || "").trim(),
+    congregacao: String(pessoa.congregacao || "").trim(),
+    cargo: String(pessoa.cargo || "").trim(),
+    horario: horarioSelecionado,
+    operador: operadorSelecionado,
+    situacao: situacao,
+    justificativa: String(justificativa || "").trim()
+  };
 
-      data:data.value,
+  operacoesPendentes.set(chave, operacao);
+  renderizar();
 
-      reuniao:
-        reuniao.value.trim(),
+  const parametros = {
+    acao:"registrar",
+    idPessoa:operacao.idPessoa,
+    data:operacao.contexto.data,
+    reuniao:operacao.contexto.reuniao,
+    horario:operacao.horario,
+    nome:operacao.nome,
+    congregacao:operacao.congregacao,
+    cargo:operacao.cargo,
+    situacao:operacao.situacao,
+    justificativa:operacao.justificativa,
+    operador:operacao.operador
+  };
 
-      horario:
-        horario.value,
+  chamarAPI(parametros, function(resultado){
+    operacoesPendentes.delete(chave);
+    renderizar();
 
-      nome:
-        pessoa.nome,
-
-      congregacao:
-        pessoa.congregacao,
-
-      cargo:
-        pessoa.cargo,
-
-      situacao:
-        situacao,
-
-      justificativa:
-        justificativa,
-
-      operador:
-        operador.value.trim()
-
-    },
-
-
-    function(resultado){
-
-      if(
-        !resultado ||
-        !resultado.sucesso
-      ){
-
-        if(
-          resultado &&
-          resultado.duplicado
-        ){
-
-          alert(
-            "⚠️ Este participante já foi registrado nesta reunião."
-          );
-
-        }else{
-
-          alert(
-            "Não foi possível registrar:\n\n" +
-            (
-              resultado?.erro ||
-              resultado?.mensagem ||
-              "Erro desconhecido."
-            )
-          );
-
-        }
-
-        atualizarRegistros();
-
-        return;
-
-      }
-
-
-      /* =========================
-         ATUALIZAÇÃO IMEDIATA
-      ========================= */
-
-      const registroLocal = {
-
-        idPessoa:
-          String(pessoa.id),
-
-        data:
-          data.value,
-
-        reuniao:
-          reuniao.value.trim(),
-
-        horario:
-          horario.value,
-
-        nome:
-          pessoa.nome,
-
-        congregacao:
-          pessoa.congregacao,
-
-        cargo:
-          pessoa.cargo,
-
-        situacao:
-          situacao,
-
-        justificativa:
-          justificativa,
-
-        operador:
-          operador.value.trim(),
-
-        dataHora:
-          new Date().toISOString()
-
-      };
-
-
-      /* Evita duplicar o registro
-         na memória */
-
-      const indice =
-        registros.findIndex(
-          function(r){
-
-            return (
-              String(
-                r.idPessoa || ""
-              ) ===
-              String(pessoa.id) &&
-              String(
-                r.data || ""
-              ) ===
-              String(data.value) &&
-              String(
-                r.reuniao || ""
-              ).trim() ===
-              String(
-                reuniao.value
-              ).trim()
-            );
-
-          }
+    if(!resultado || !resultado.sucesso){
+      if(resultado && resultado.duplicado){
+        const existente = resultado.registro || {};
+        alert(
+          "⚠️ Este participante já possui registro nesta reunião." +
+          (existente.situacao ? "\nSituação: " + existente.situacao : "") +
+          (existente.operador ? "\nOperador: " + existente.operador : "")
         );
-
-
-      if(indice >= 0){
-
-        registros[indice] =
-          registroLocal;
-
       }else{
-
-        registros.push(
-          registroLocal
+        alert(
+          "Não foi possível confirmar o lançamento.\n\n" +
+          (resultado?.erro || resultado?.mensagem || "Erro desconhecido.") +
+          "\n\nA tela não marcará o participante como registrado. Atualize a lista e confira a planilha antes de tentar novamente."
         );
-
       }
 
-
-      /* Atualiza a tela
-         imediatamente */
-
-      renderizar();
-
-      atualizarResumo();
-
-
-      alert(
-        situacao === "PRESENTE"
-          ? "🟢 Presença registrada!"
-          : "🟡 Justificativa registrada!"
-      );
-
-
-      /* =========================
-         SINCRONIZA COM A PLANILHA
-      ========================= */
-
-      setTimeout(
-        function(){
-
-          atualizarRegistros();
-
-        },
-        1000
-      );
-
+      if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
+        atualizarRegistros();
+      }
+      return;
     }
 
-  );
+    /* Confere se a própria API devolveu a mesma operação solicitada. */
+    const confirmadoApi = resultado.registro || {};
+    const retornoCorresponde =
+      String(confirmadoApi.idPessoa || "") === operacao.idPessoa &&
+      String(confirmadoApi.data || "") === operacao.contexto.data &&
+      String(confirmadoApi.reuniao || "").trim() === operacao.contexto.reuniao &&
+      String(confirmadoApi.situacao || "").trim().toUpperCase() === operacao.situacao &&
+      String(confirmadoApi.operador || "").trim() === operacao.operador;
 
+    if(!retornoCorresponde){
+      alert("A API retornou dados diferentes do lançamento solicitado. O sistema não marcou a pessoa como registrada. Confira a planilha e atualize a lista.");
+      if(mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)) atualizarRegistros();
+      return;
+    }
+
+    /* Se os campos foram alterados durante a gravação, não mistura o registro
+       antigo na tela que agora exibe outra data ou reunião. */
+    if(!mesmoContextoRegistros(obterContextoRegistros(), operacao.contexto)){
+      alert(
+        "O lançamento foi gravado e confirmado para a data " + operacao.contexto.data +
+        " e reunião \"" + operacao.contexto.reuniao +
+        "\". A tela agora está em outro contexto; selecione novamente a data e reunião originais para visualizar o registro."
+      );
+      atualizarRegistros();
+      return;
+    }
+
+    /* Não há atualização otimista: a confirmação visual só ocorre após uma
+       nova leitura da lista retornada pela planilha. */
+    atualizarRegistros(function(leitura){
+      if(leitura && leitura.contextoAlterado){
+        alert("A API confirmou a gravação para a data " + operacao.contexto.data +
+          " e reunião \"" + operacao.contexto.reuniao +
+          "\". Como a tela foi alterada antes da conferência final, selecione novamente a data e reunião originais para visualizar o registro.");
+        return;
+      }
+
+      if(!leitura || !leitura.sucesso){
+        alert("A gravação foi aceita, mas não foi possível confirmar a leitura atualizada da planilha. O participante não será marcado na tela. Atualize a lista e confira a planilha.");
+        return;
+      }
+
+      const registroSalvo = (leitura.registros || []).find(function(item){
+        return String(item.idPessoa || "") === operacao.idPessoa &&
+          String(item.data || "") === operacao.contexto.data &&
+          String(item.reuniao || "").trim() === operacao.contexto.reuniao;
+      });
+
+      const leituraConfirma = registroSalvo &&
+        String(registroSalvo.situacao || "").toUpperCase() === operacao.situacao &&
+        String(registroSalvo.operador || "").trim() === operacao.operador &&
+        String(registroSalvo.justificativa || "").trim() === operacao.justificativa;
+
+      if(leituraConfirma){
+        alert(
+          operacao.situacao === "PRESENTE"
+            ? "🟢 Presença gravada e conferida na planilha!"
+            : "🟡 Justificativa gravada e conferida na planilha!"
+        );
+      }else{
+        alert("A API respondeu, mas a nova leitura da planilha não encontrou exatamente o lançamento solicitado. O sistema não confirmou o registro na tela. Confira a planilha antes de repetir a operação.");
+        atualizarRegistros();
+      }
+    });
+  });
 }
 
-
 /*******************************************************
- * ATUALIZAR REGISTROS
+ * ATUALIZAR REGISTROS — UMA CONSULTA POR VEZ
  *******************************************************/
+function atualizarRegistros(callbackAposAtualizacao){
+  const contexto = obterContextoRegistros();
 
-function atualizarRegistros(){
-
-  if(justificativaAberta){
-
-    return;
-
+  if(typeof callbackAposAtualizacao === "function"){
+    callbacksAposConsulta.push({
+      chave:chaveContextoRegistros(contexto),
+      callback:callbackAposAtualizacao
+    });
   }
 
-  if(
-    !data.value ||
-    !reuniao.value.trim()
-  ){
-
+  if(!contexto.data || !contexto.reuniao){
+    registros = [];
+    renderizar();
     atualizarResumo();
-
     return;
-
   }
 
+  consultaRegistrosPendente = true;
+  executarConsultaRegistros();
+}
 
-  chamarAPI(
+function executarConsultaRegistros(){
+  if(consultaRegistrosEmAndamento || justificativaAberta) return;
 
-    {
+  const contexto = obterContextoRegistros();
+  if(!contexto.data || !contexto.reuniao) return;
 
-      acao:"registros",
+  /* Aguarda a gravação ativa terminar; a resposta da gravação chamará
+     atualizarRegistros novamente para buscar a confirmação. */
+  if(existeOperacaoPendenteNoContexto(contexto)) return;
 
-      data:data.value,
+  consultaRegistrosPendente = false;
+  consultaRegistrosEmAndamento = true;
+  const versaoDaConsulta = versaoContextoRegistros;
 
-      reuniao:reuniao.value.trim()
+  chamarAPI({
+    acao:"registros",
+    data:contexto.data,
+    reuniao:contexto.reuniao
+  }, function(resultado){
+    consultaRegistrosEmAndamento = false;
 
-    },
+    const contextoAtual = obterContextoRegistros();
+    const aindaEhMesmoContexto =
+      versaoDaConsulta === versaoContextoRegistros &&
+      mesmoContextoRegistros(contextoAtual, contexto);
 
-    function(resultado){
+    const deveDescartarResposta =
+      !aindaEhMesmoContexto ||
+      consultaRegistrosPendente ||
+      justificativaAberta ||
+      existeOperacaoPendenteNoContexto(contexto);
 
-      if(
-        !resultado ||
-        !resultado.sucesso
-      ){
-
-        return;
-
-      }
-
-
-      registros =
-        resultado.registros || [];
-
+    if(!deveDescartarResposta && resultado && resultado.sucesso){
+      registros = (resultado.registros || []).filter(function(item){
+        return String(item.data || "") === contexto.data &&
+          String(item.reuniao || "").trim() === contexto.reuniao &&
+          ["PRESENTE","JUSTIFICADO"].includes(String(item.situacao || "").trim().toUpperCase());
+      });
 
       renderizar();
-
       atualizarResumo();
 
+      const atualizacao = document.getElementById("ultimaAtualizacao");
+      if(atualizacao){
+        atualizacao.textContent = "Atualizado às " +
+          new Date().toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"});
+      }
 
-      document.getElementById(
-        "ultimaAtualizacao"
-      ).textContent =
-        "Atualizado às " +
-        new Date().toLocaleTimeString(
-          "pt-BR",
-          {
-            hour:"2-digit",
-            minute:"2-digit"
-          }
-        );
-
+      resolverCallbacksAposConsulta(contexto, {
+        sucesso:true,
+        registros:registros.slice()
+      });
+    }else if(!deveDescartarResposta){
+      resolverCallbacksAposConsulta(contexto, {
+        sucesso:false,
+        erro:resultado?.erro || "Não foi possível consultar os registros na planilha."
+      });
+    }else if(!aindaEhMesmoContexto){
+      resolverCallbacksAposConsulta(contexto, {
+        sucesso:false,
+        contextoAlterado:true,
+        erro:"A data ou a reunião foi alterada antes da confirmação visual."
+      });
     }
 
-  );
+    /* Se outra atualização foi solicitada durante esta consulta, descarta
+       a resposta antiga e faz uma única leitura nova do contexto atual. */
+    if(!aindaEhMesmoContexto){
+      consultaRegistrosPendente = true;
+    }
 
+    if(consultaRegistrosPendente && !justificativaAberta &&
+       !existeOperacaoPendenteNoContexto(obterContextoRegistros())){
+      setTimeout(executarConsultaRegistros, 0);
+    }
+  });
+}
+
+function encontrarRegistro(id){
+  const contexto = obterContextoRegistros();
+  return registros.find(function(registro){
+    return String(registro.idPessoa || "") === String(id) &&
+      String(registro.data || "") === contexto.data &&
+      String(registro.reuniao || "").trim() === contexto.reuniao;
+  });
 }
 
 
@@ -2933,7 +3120,7 @@ function atualizarResumo(){
       }
 
     }
-  );
+      );
 
 
   const pendentes =
@@ -2968,20 +3155,6 @@ function atualizarResumo(){
     pendentes;
 
   atualizarRelatorios();
-  
-}
-
-
-/*******************************************************
- * ENCONTRAR REGISTRO
- *******************************************************/
-
-function encontrarRegistro(id){
-
-  return registros.find(
-    registro =>
-      registro.idPessoa === id
-  );
 
 }
 
@@ -3182,28 +3355,18 @@ filtroCargo.addEventListener(
  * ALTERAÇÃO DA REUNIÃO
  *******************************************************/
 
-data.addEventListener(
-  "change",
-  function(){
+function alterarContextoDaChamada(){
+  versaoContextoRegistros++;
+  const contextoAtual = obterContextoRegistros();
+  resolverCallbacksDeContextosAntigos(contextoAtual);
+  registros = [];
+  renderizar();
+  atualizarResumo();
+  atualizarRegistros();
+}
 
-    registros = [];
-
-    atualizarRegistros();
-
-  }
-);
-
-
-reuniao.addEventListener(
-  "input",
-  function(){
-
-    registros = [];
-
-    atualizarRegistros();
-
-  }
-);
+data.addEventListener("change", alterarContextoDaChamada);
+reuniao.addEventListener("input", alterarContextoDaChamada);
 
 
 /*******************************************************
@@ -3217,32 +3380,11 @@ reuniao.addEventListener(
  * os registros realizados pelos demais.
  */
 
-setInterval(
-  function(){
-
-    if(
-      data.value &&
-      reuniao.value.trim()
-    ){
-
-      /*
-       * Não atualizar enquanto uma justificativa
-       * estiver aberta.
-       */
-
-      if(justificativaAberta){
-
-        return;
-
-      }
-
-      atualizarRegistros();
-
-    }
-
-  },
-  5000
-);
+setInterval(function(){
+  if(data.value && reuniao.value.trim() && !justificativaAberta){
+    atualizarRegistros();
+  }
+}, 5000);
 
 
 /*******************************************************
@@ -3633,7 +3775,7 @@ function alternarRelatorio(tipo, cabecalho){
     aberto
   );
 }
-  
+
 
 /* =========================
    IMPRESSÃO DO RELATÓRIO
@@ -3677,8 +3819,7 @@ document
 
     const pendentes =
       document.getElementById("pendentes")?.textContent || "0";
-
-    const tabelaCargo =
+        const tabelaCargo =
       document.querySelector("#relatorioCargo")?.parentElement;
 
     const tabelaCongregacao =
@@ -4378,8 +4519,7 @@ document
 
             pdf.setFontSize(14);
             pdf.setTextColor(...item[2]);
-
-            pdf.text(
+                        pdf.text(
               item[1],
               x + larguraBox / 2,
               resumoY + 14,
